@@ -1,0 +1,19 @@
+<h2>Project List</h2>
+
+<form (ngSubmit)="saveProject()">
+  <input [(ngModel)]="current.title" name="title" placeholder="Title" required />
+  <input [(ngModel)]="current.author" name="author" placeholder="Author" required />
+  <input [(ngModel)]="current.genre" name="genre" placeholder="Genre (optional)" />
+  <button type="submit">{{ current.id ? 'Update' : 'Add' }}</button>
+  <button type="button" *ngIf="current.id" (click)="resetForm()">Cancel</button>
+</form>
+
+<input [(ngModel)]="searchText" placeholder="Search by title or author" />
+
+<ul>
+  <li *ngFor="let p of filteredProjects()">
+    {{ p.title }} - {{ p.author }} <span *ngIf="p.genre">({{ p.genre }})</span>
+    <button (click)="editProject(p)">Edit</button>
+    <button (click)="deleteProject(p.id)">Delete</button>
+  </li>
+</ul>
